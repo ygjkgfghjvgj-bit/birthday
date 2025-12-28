@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Madamm jiii💝🥳</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg1:#1d2671;
+  --bg2:#c33764;
+  --card:rgba(255,255,255,.15);
+  --text:#fff;
+  --accent:#ffd166;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif}
+
+body{
+  min-height:100vh;
+  background:linear-gradient(135deg,var(--bg1),var(--bg2));
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:var(--text);
+  overflow:hidden;
+}
+
+.slider{max-width:520px;width:100%}
+.slide{display:none;opacity:0;transform:scale(.96)}
+.slide.active{display:block;animation:show .6s forwards}
+
+@keyframes show{
+  to{opacity:1;transform:scale(1)}
+}
+
+.card{
+  background:var(--card);
+  backdrop-filter:blur(18px);
+  border-radius:28px;
+  padding:36px 26px;
+  text-align:center;
+  box-shadow:0 40px 80px rgba(0,0,0,.35);
+}
+
+h1{font-size:2.2rem;margin-bottom:14px}
+.name{
+  background:linear-gradient(90deg,#ffd166,#ff8fab);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.btn{
+  margin-top:22px;
+  padding:12px 30px;
+  border:none;
+  border-radius:50px;
+  background:var(--accent);
+  color:#222;
+  font-weight:600;
+  cursor:pointer;
+}
+
+/* 🎂 Cake */
+.cake{position:relative;width:240px;margin:40px auto}
+.tier{
+  position:relative;
+  margin:0 auto;
+  border-radius:18px;
+  background:linear-gradient(#ffd166,#fca311);
+}
+.tier.bottom{width:240px;height:90px}
+.tier.top{width:170px;height:70px;margin-bottom:-10px}
+
+.icing{
+  position:absolute;top:0;left:0;width:100%;height:30px;
+  background:#7b4ab2;
+  border-radius:18px 18px 14px 14px;
+}
+
+.sprinkles{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(circle,#ff595e 2px,transparent 3px),
+    radial-gradient(circle,#4cc9f0 2px,transparent 3px),
+    radial-gradient(circle,#ffd166 2px,transparent 3px);
+  background-size:30px 30px;
+}
+
+/* Candles */
+.candles{
+  position:absolute;top:-40px;left:50%;
+  transform:translateX(-50%);
+  display:flex;gap:14px;
+}
+.candle{
+  width:14px;height:38px;
+  background:repeating-linear-gradient(45deg,#ff5c8a 0 6px,#fff 6px 12px);
+  border-radius:6px;position:relative;
+}
+.flame{
+  position:absolute;top:-14px;left:50%;
+  transform:translateX(-50%);
+  width:12px;height:16px;
+  background:radial-gradient(circle,#ffd166,#ff8500);
+  border-radius:50%;
+  animation:flicker .8s infinite;
+  transition:.4s;
+}
+.flame.out{transform:translateX(-50%) scale(0);opacity:0}
+@keyframes flicker{50%{transform:translateX(-50%) scale(.8)}}
+
+/* Smoke */
+.smoke{
+  position:absolute;top:-20px;left:50%;
+  width:6px;height:6px;
+  background:rgba(200,200,200,.6);
+  border-radius:50%;
+  animation:smoke 1.2s forwards;
+}
+@keyframes smoke{
+  to{transform:translate(-50%,-30px) scale(2);opacity:0}
+}
+
+/* 🎈 Balloons */
+.balloons{display:flex;gap:18px;justify-content:center;margin:20px 0}
+.balloon-wrap{
+  display:flex;flex-direction:column;align-items:center;
+  animation:float 3s ease-in-out infinite;
+}
+.balloon{
+  width:46px;height:60px;
+  border-radius:50% 50% 45% 45%;
+  background:#ff5c8a;
+}
+.balloon-wrap:nth-child(2) .balloon{background:#4cc9f0}
+.balloon-wrap:nth-child(3) .balloon{background:#ffd166}
+
+.string{
+  width:2px;height:40px;
+  background:rgba(255,255,255,.6);
+  animation:stringSwing 2s ease-in-out infinite;
+}
+@keyframes stringSwing{50%{transform:translateX(3px)}}
+
+.balloon.pop{animation:balloonPop .3s forwards}
+@keyframes balloonPop{to{transform:scale(1.6);opacity:0}}
+@keyframes float{50%{transform:translateY(-18px)}}
+
+/* 🎆 Fireworks */
+canvas{position:fixed;inset:0;pointer-events:none}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<!-- 🎵 Background Music -->
+<audio id="bgMusic" preload="auto" playsinline>
+  <source src="happy-birthday-to-you-piano-version-13976-1.mp3" type="audio/mpeg">
+</audio>
+
+<div class="slider">
+
+<!-- Slide 1 -->
+<div class="slide active">
+  <div class="card">
+    <h1>Happy Birthday <span class="name">Madamm Jiii</span> 💝🥳</h1>
+    <p>A special interactive surprise for you ✨</p>
+    <button class="btn" onclick="playMusic(); next();">Start</button>
+  </div>
+</div>
+
+<!-- Slide 2 -->
+<div class="slide">
+  <div class="card">
+    <h1>Make a Wish 🎂</h1>
+
+    <div class="cake">
+      <div class="tier top">
+        <div class="icing"></div>
+        <div class="sprinkles"></div>
+        <div class="candles">
+          <div class="candle"><span class="flame"></span></div>
+          <div class="candle"><span class="flame"></span></div>
+          <div class="candle"><span class="flame"></span></div>
+        </div>
+      </div>
+      <div class="tier bottom">
+        <div class="icing"></div>
+        <div class="sprinkles"></div>
+      </div>
+    </div>
+
+    <button class="btn" onclick="blow()">Blow Candles</button>
+  </div>
+</div>
+
+<!-- Slide 3 -->
+<div class="slide">
+  <div class="card">
+    <h1>Celebrate 🎈</h1>
+    <div class="balloons">
+      <div class="balloon-wrap"><div class="balloon"></div><span class="string"></span></div>
+      <div class="balloon-wrap"><div class="balloon"></div><span class="string"></span></div>
+      <div class="balloon-wrap"><div class="balloon"></div><span class="string"></span></div>
+    </div>
+    <button class="btn" onclick="pop()">Pop Balloons</button>
+  </div>
+</div>
+
+<!-- Slide 4 -->
+<div class="slide">
+  <div class="card">
+    <h1>For You ✨</h1>
+    <p>Happy birthday to someone who knows me better than I know myself , May your birthday be the start of a year filled with peace, happiness, and success.💖</p>
+    <button class="btn" onclick="location.reload()">Replay 🎁</button>
+  </div>
+</div>
+
+</div>
+
+<script>
+let index=0;
+const slides=document.querySelectorAll('.slide');
+
+const music=document.getElementById("bgMusic");
+const MUSIC_START=2;
+const MUSIC_END=42;
+let musicStarted=false;
+
+function playMusic(){
+  if(musicStarted) return;
+  musicStarted=true;
+
+  music.currentTime=MUSIC_START;
+  music.volume=0.35;
+
+  const p=music.play();
+  if(p) p.catch(()=>{});
+
+  setTimeout(()=>music.pause(),(MUSIC_END-MUSIC_START)*1000);
+}
+
+function next(){
+  slides[index].classList.remove('active');
+  index++;
+  slides[index].classList.add('active');
+}
+
+function blow(){
+  document.querySelectorAll('.flame').forEach(f=>{
+    f.classList.add('out');
+    const s=document.createElement('div');
+    s.className='smoke';
+    f.parentElement.appendChild(s);
+    setTimeout(()=>s.remove(),1200);
+  });
+  setTimeout(next,1000);
+}
+
+function pop(){
+  document.querySelectorAll('.balloon').forEach((b,i)=>{
+    setTimeout(()=>{
+      b.classList.add('pop');
+      b.nextElementSibling.style.opacity=0;
+    },i*250);
+  });
+  startFireworks();
+  setTimeout(next,1500);
+}
+
+/* 🎆 Fireworks Engine */
+const canvas=document.getElementById('fireworks');
+const ctx=canvas.getContext('2d');
+resize();window.addEventListener('resize',resize);
+
+let particles=[];
+
+function resize(){
+  canvas.width=innerWidth;
+  canvas.height=innerHeight;
+}
+
+function createFirework(){
+  const x=Math.random()*canvas.width;
+  const y=Math.random()*canvas.height/2;
+  const color=`hsl(${Math.random()*360},100%,60%)`;
+  for(let i=0;i<40;i++){
+    particles.push({
+      x,y,
+      vx:Math.cos(i)*Math.random()*4,
+      vy:Math.sin(i)*Math.random()*4,
+      life:60,
+      color
+    });
+  }
+}
+
+function updateFireworks(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles.forEach((p,i)=>{
+    p.x+=p.vx;p.y+=p.vy;p.vy+=0.05;p.life--;
+    ctx.fillStyle=p.color;
+    ctx.fillRect(p.x,p.y,3,3);
+    if(p.life<=0) particles.splice(i,1);
+  });
+  requestAnimationFrame(updateFireworks);
+}
+updateFireworks();
+
+function startFireworks(){
+  let c=0;
+  const fw=setInterval(()=>{
+    createFirework();
+    if(++c>6) clearInterval(fw);
+  },500);
+}
+</script>
+
+</body>
+</html>
